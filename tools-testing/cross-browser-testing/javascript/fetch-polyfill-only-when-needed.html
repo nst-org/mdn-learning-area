@@ -22,6 +22,12 @@
       }
 
       function main(err) {
+        if (err) {
+          document.body.textContent =
+            "Unable to load the Fetch polyfill. Please try again later.";
+          return;
+        }
+
         const myImage = document.querySelector(".my-image");
 
         fetch("flowers.jpg").then(function (response) {
