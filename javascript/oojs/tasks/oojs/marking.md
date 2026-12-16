@@ -50,6 +50,8 @@ We'd like you to create a `Square` class that inherits from `Shape`, and adds a 
 
 Create an instance of the `Square` called square with appropriate property values, and call its `calcPerimeter()` and `calcArea()` methods to show that it works.
 
+The `extends` keyword makes `Square` a child class of `Shape`, so it inherits the properties and methods of `Shape`. The `super()` call runs the parent class's constructor and passes the values needed to initialize the shape. This allows us to reuse existing code instead of defining it again.
+
 Your code should look something like this:
 
 ```js
