@@ -5,10 +5,18 @@ const requestURL =
   "https://mdn.github.io/learning-area/javascript/oojs/json/superheroes.json";
 
 fetch(requestURL)
-  .then((response) => response.json())
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+    return response.json();
+  })
   .then((json) => {
     populateHeader(json);
     showHeroes(json);
+  })
+  .catch((error) => {
+    header.textContent = `Could not load the superheroes: ${error.message}`;
   });
 
 function populateHeader(jsonObj) {
