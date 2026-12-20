@@ -76,7 +76,7 @@ function initialize(products) {
         // store in the JSON (under "type") are lowercase. We therefore need to convert
         // to lower case before we do a comparison
         const lowerCaseType = category.value.toLowerCase();
-        // Filter categoryGroup to contain only products whose type includes the category
+        // Filter categoryGroup to contain only products whose type exactly matches the category
         categoryGroup = products.filter( product => product.type === lowerCaseType );
 
         // Run selectProducts() after the filtering has been done
